@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div id="top-player">
+        <div id="controls">
+            <button id="shuffleBtn">🔀</button>
+            <button id="prevBtn">⏮</button>
+            <button id="playPauseBtn">▶️</button>
+            <button id="nextBtn">⏭</button>
+            <button id="repeatBtn">🔁</button>
+        </div>
+        <div id="now-playing-container">
+            <img id="now-playing-artwork" src="">
+            <div id="now-playing-info">
+                <div id="now-playing-title" style="font-weight:600"></div>
+                <div id="now-playing-artist" style="font-size:13px;color:#666"></div>
+            </div>
+        </div>
+        <div id="volume-container">
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5">
+        </div>
+        <div id="queue-container">
+            <button id="queueBtn">📜</button>
+            <div id="queuePanel" class="slide-up"></div>
+        </div>
+    </div>
+    <div id="main-content">
+        <div id="sidebar"></div>
+        <div id="music-list"></div>
+    </div>
+
+    <script src="js/musicapi.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
