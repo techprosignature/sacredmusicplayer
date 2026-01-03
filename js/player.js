@@ -8,7 +8,15 @@ class PLAYER {
         this.shuffle = false;
         this.repeat = "off";
 
+        this.playerArtworkElement = document.getElementById("now-playing-artwork");
+        this.playerTitleElement = document.getElementById("now-playing-title");
+        this.playerAlbumElement = document.getElementById("now-playing-album");
+
         this.audioElement.addEventListener("ended", () => this.handleTrackEnd());
+    }
+
+    setLibrary(musicLibrary) {
+        this.musicLibrary = musicLibrary;
     }
 
     loadAlbum(album) {
@@ -17,16 +25,36 @@ class PLAYER {
         renderTrackList(album);
     }
 
-    playTrack(index) {
-        this.currentTrackIndex = index;
-        const track = this.currentAlbum.tracks[index];
+    playTrack(albumSlug, trackSlug) {
+        const album = this.musicLibrary.getAlbum(albumSlug);
+        if (!album) {
+            console.error("Album not found:", albumSlug);
+            return;
+        }
+        const track = this.musicLibrary.getTrack(albumSlug, trackSlug);
+        if (!track) {
+            console.error("Track not found:", trackSlug);
+            return;
+        }
 
-        this.audioElement.src = track.audioUrl;
+        console.log(album, track);
+
+        let audioData = this.musicLibrary.getTrackVocals(track);
+        if (!audioData) {
+            console.error("No vocal track available for:", trackSlug);
+            return;
+        }
+        this.audioElement.src = audioData.url;
         this.audioElement.play();
 
-        updateNowPlaying(track);
-        highlightActiveTrack(index);
-        updatePlayPauseButton();
+        this.playerArtworkElement.src = album.bookThumbnail.distributionUrl;
+        this.playerTitleElement.textContent = track.title;
+        this.playerAlbumElement.textContent = album.title;
+    }
+
+    playRawTrackByUrl(url) {
+        this.audioElement.src = url;
+        this.audioElement.play();
     }
 
     togglePlayPause() {

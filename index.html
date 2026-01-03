@@ -15,10 +15,10 @@
             <button id="repeatBtn">🔁</button>
         </div>
         <div id="now-playing-container">
-            <img id="now-playing-artwork" src="">
+            <img id="now-playing-artwork" src="" width="50" height="50">
             <div id="now-playing-info">
                 <div id="now-playing-title" style="font-weight:600"></div>
-                <div id="now-playing-artist" style="font-size:13px;color:#666"></div>
+                <div id="now-playing-album" style="font-size:13px;color:#666"></div>
             </div>
         </div>
         <div id="volume-container">
@@ -30,8 +30,18 @@
         </div>
     </div>
     <div id="main-content">
-        <div id="sidebar"></div>
-        <div id="music-list"></div>
+        <div id="sidebar">
+            <h2>Library</h2>
+            <ul>
+                <li id="recently-added-sink" class="sidebar-item">Recently Added</li>
+                <li id="albums-sink" class="sidebar-item">Albums</li>
+                <li id="songs-sink" class="sidebar-item">Songs</li>
+            </ul>
+            <h2>Playlists</h2>
+        </div>
+        <div id="music-content">
+            <div id="album-list"></div>
+        </div>
     </div>
 
     <script src="js/musicapi.js"></script>
